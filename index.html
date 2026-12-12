@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf7f3">
+<title>Squishy Collection</title>
+<style>
+:root{--bg:#fbf7f3;--paper:#fff;--pink:#f3e3e6;--rose:#a66f80;--muted:#987d83;--line:#eadde0;--ink:#57464b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+main{max-width:900px;margin:auto;padding:24px 18px 48px}.brand{text-align:center;margin:8px 0 20px}
+h1{font-size:clamp(27px,5vw,42px);color:var(--rose);margin:0 0 7px;letter-spacing:.02em}
+.tagline{font:11px Arial,sans-serif;letter-spacing:.19em;color:var(--muted)}
+.hero{height:230px;border-radius:22px;overflow:hidden;background:linear-gradient(130deg,#f4e8e7,#e9eeee 55%,#f5e8e3);display:grid;place-items:center;position:relative}
+.hero img{width:100%;height:100%;object-fit:cover}.hero-placeholder{text-align:center;color:#a66f80;font-size:20px;line-height:1.8}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.stat{background:var(--pink);border-radius:16px;padding:15px;text-align:center}.stat strong{display:block;font:30px Arial,sans-serif;color:var(--rose)}.stat span{font:12px Arial,sans-serif;color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+button,.button{border:0;border-radius:12px;padding:11px 16px;background:var(--rose);color:white;font:14px Arial,sans-serif;cursor:pointer}
+button.secondary{background:#f0e6e5;color:var(--rose)}button.active{background:var(--rose);color:white}button:disabled{opacity:.45;cursor:not-allowed}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:20px;margin:14px 0}
+h2{font-size:23px;color:var(--rose);margin:0 0 14px}
+label{display:block;font:12px Arial,sans-serif;color:var(--muted);margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:14px Arial,sans-serif}
+textarea{min-height:75px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkline{display:flex;align-items:center;gap:9px;font:14px Arial,sans-serif;margin:14px 0}.checkline input{width:auto}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.search{margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card img{width:100%;height:165px;object-fit:cover;background:#f5eeee;display:block}
+.cardbody{padding:13px}.card h3{margin:0 0 6px;color:var(--rose);font-size:19px}.sub{font:12px Arial,sans-serif;color:var(--muted);margin-bottom:10px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{background:#f5ebeb;color:#946b78;padding:5px 8px;border-radius:20px;font:11px Arial,sans-serif}
+.cardactions{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.cardactions button{padding:8px 10px;font-size:12px}
+.empty{text-align:center;padding:35px 16px;color:var(--muted);background:white;border-radius:16px}.empty b{display:block;color:var(--rose);font-size:21px;margin-bottom:8px}
+.note{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin-top:16px}
+footer{text-align:center;color:#b49ba0;font:11px Arial,sans-serif;margin-top:28px}
+@media(max-width:560px){main{padding:18px 13px 35px}.hero{height:180px}.grid{grid-template-columns:1fr}.panel{padding:16px}nav button{flex:1}}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <h1>⚽ Squishy Collection 🩰</h1>
+    <div class="tagline">A LITTLE COLLECTION OF SQUISHY JOY</div>
+  </header>
+
+  <section class="hero" aria-label="Forside">
+    <div class="hero-placeholder">⚽　♡　🩰<br><small>your little collection</small></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><strong id="totalCount">0</strong><span>MY SQUISHIES</span></div>
+    <div class="stat"><strong id="favCount">0</strong><span>FAVORITES ♡</span></div>
+  </section>
+
+  <nav>
+    <button id="collectionTab" class="active">My collection</button>
+    <button id="favoritesTab" class="secondary">♡ Favorites</button>
+    <button id="addTab" class="secondary">＋ Add</button>
+  </nav>
+
+  <section id="formPanel" class="panel" hidden>
+    <h2 id="formTitle">Add a squishy ♡</h2>
+    <form id="squishyForm">
+      <label for="name">Name *</label><input id="name" maxlength="70" required placeholder="Squishy name">
+      <div class="grid">
+        <div><label for="brand">Brand (optional)</label><input id="brand" maxlength="70" placeholder="Brand"></div>
+        <div><label for="shop">Where did you buy it?</label><input id="shop" maxlength="100" placeholder="Shop or website"></div>
+      </div>
+      <div class="grid">
+        <div><label for="rarity">Rarity</label><select id="rarity"><option>Common</option><option>Uncommon</option><option>Rare</option><option>Ultra Rare</option><option>Limited Edition</option></select></div>
+        <div><label for="texture">Texture</label><select id="texture"><option>Soft</option><option>Crunchy</option><option>Water-filled</option><option>Slow rising</option><option>Sticky</option><option>Scented</option><option>Glitter</option><option>Other</option></select></div>
+      </div>
+      <label for="photo">Photo (optional)</label><input id="photo" type="file" accept="image/*">
+      <div class="note">Bildet blir tilpasset og lagret lokalt i denne nettleseren.</div>
+      <label for="notes">Notes (optional)</label><textarea id="notes" maxlength="500" placeholder="A little note..."></textarea>
+      <label class="checkline"><input id="favorite" type="checkbox"> Add to favorites ♡</label>
+      <div class="actions">
+        <button type="submit" id="saveBtn">Save squishy</button>
+        <button type="button" class="secondary" id="cancelBtn">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="listPanel">
+    <h2 id="listTitle">My collection</h2>
+    <input class="search" id="search" placeholder="⌕ Search squishies..." aria-label="Search squishies">
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <p class="note">Your collection is stored in this browser on this device. It is not uploaded or synced to other devices. Export a backup regularly if you want to keep a copy.</p>
+  <div class="actions">
+    <button class="secondary" id="exportBtn">Export backup</button>
+    <button class="secondary" id="importBtn">Import backup</button>
+    <input id="importFile" type="file" accept="application/json" hidden>
+  </div>
+  <footer>A sweet little place for your squishy collection ♡</footer>
+</main>
+<script>
+(() => {
+  const KEY = "squishyCollection_v1";
+  let items = [];
+  let page = "collection";
+  let editingId = null;
+  const $ = id => document.getElementById(id);
+  const load = () => {
+    try { items = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(items)) items = []; }
+    catch { items = []; }
+  };
+  const persist = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(items)); return true; }
+    catch (e) { alert("Lagringsplassen i nettleseren kan være full. Prøv et mindre bilde eller eksporter en sikkerhetskopi."); return false; }
+  };
+  const escapeHTML = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const setPage = p => {
+    page = p;
+    $("formPanel").hidden = p !== "add";
+    $("listPanel").hidden = p === "add";
+    $("collectionTab").className = p === "collection" ? "active" : "secondary";
+    $("favoritesTab").className = p === "favorites" ? "active" : "secondary";
+    $("addTab").className = p === "add" ? "active" : "secondary";
+    $("listTitle").textContent = p === "favorites" ? "My favorites ♡" : "My collection";
+    if (p === "add" && !editingId) $("formTitle").textContent = "Add a squishy ♡";
+    render();
+  };
+  const render = () => {
+    $("totalCount").textContent = items.length;
+    $("favCount").textContent = items.filter(x => x.favorite).length;
+    const q = $("search").value.trim().toLowerCase();
+    const filtered = items.filter(x => (page !== "favorites" || x.favorite) &&
+      [x.name,x.brand,x.shop,x.rarity,x.texture,x.notes].join(" ").toLowerCase().includes(q));
+    $("cards").innerHTML = "";
+    if (!filtered.length) {
+      $("cards").innerHTML = `<div class="empty" style="grid-column:1/-1"><b>♡</b>${page === "favorites" ? "No favorites yet" : "Your collection starts here"}<br><small>Add your first squishy to fill your collection!</small></div>`;
+      return;
+    }
+    filtered.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "card";
+      const img = item.photo ? `<img src="${item.photo}" alt="${escapeHTML(item.name)}">` : `<div class="card" style="height:165px;display:grid;place-items:center;background:#f5eeee;color:#b58b96;font-size:36px">♡</div>`;
+      card.innerHTML = `${img}<div class="cardbody"><h3>${escapeHTML(item.name)}</h3>
+        <div class="sub">${[item.brand,item.shop].filter(Boolean).map(escapeHTML).join(" · ") || " "}</div>
+        <div class="pills"><span class="pill">${escapeHTML(item.rarity)}</span><span class="pill">${escapeHTML(item.texture)}</span></div>
+        ${item.notes ? `<p class="sub" style="margin-top:10px">${escapeHTML(item.notes)}</p>` : ""}
+        <div class="cardactions"><button class="secondary favBtn">${item.favorite ? "♥ Favorite" : "♡ Favorite"}</button><button class="secondary editBtn">Edit</button><button class="secondary deleteBtn">Delete</button></div></div>`;
+      card.querySelector(".favBtn").addEventListener("click", () => { item.favorite = !item.favorite; persist(); render(); });
+      card.querySelector(".editBtn").addEventListener("click", () => editItem(item.id));
+      card.querySelector(".deleteBtn").addEventListener("click", () => {
+        if (confirm(`Delete "${item.name}"?`)) { items = items.filter(x => x.id !== item.id); persist(); render(); }
+      });
+      $("cards").appendChild(card);
+    });
+  };
+  const resetForm = () => {
+    $("squishyForm").reset(); $("photo").value = ""; editingId = null;
+    $("formTitle").textContent = "Add a squishy ♡"; $("saveBtn").textContent = "Save squishy";
+  };
+  const editItem = id => {
+    const x = items.find(i => i.id === id); if (!x) return;
+    editingId = id; setPage("add");
+    $("formTitle").textContent = "Edit squishy ♡"; $("saveBtn").textContent = "Save changes";
+    $("name").value=x.name; $("brand").value=x.brand||""; $("shop").value=x.shop||"";
+    $("rarity").value=x.rarity; $("texture").value=x.texture; $("notes").value=x.notes||"";
+    $("favorite").checked=!!x.favorite;
+  };
+  const compressImage = file => new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const max = 900, scale = Math.min(1, max / Math.max(img.width,img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width*scale); canvas.height = Math.round(img.height*scale);
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",0.76));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  $("squishyForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const old = editingId ? items.find(x => x.id === editingId) : null;
+    let photo = old?.photo || "";
+    const file = $("photo").files[0];
+    if (file) {
+      if (!file.type.startsWith("image/")) { alert("Please choose an image file."); return; }
+      try { photo = await compressImage(file); } catch { alert("Could not read that image."); return; }
+    }
+    const record = {id:editingId || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+      name:$("name").value.trim(),brand:$("brand").value.trim(),shop:$("shop").value.trim(),
+      rarity:$("rarity").value,texture:$("texture").value,notes:$("notes").value.trim(),
+      favorite:$("favorite").checked,photo};
+    if (old) items = items.map(x => x.id === editingId ? record : x); else items.unshift(record);
+    if (persist()) { resetForm(); setPage("collection"); }
+  });
+  $("collectionTab").onclick=()=>setPage("collection");
+  $("favoritesTab").onclick=()=>setPage("favorites");
+  $("addTab").onclick=()=>{resetForm();setPage("add");};
+  $("cancelBtn").onclick=()=>{resetForm();setPage("collection");};
+  $("search").addEventListener("input",render);
+  $("exportBtn").onclick=()=>{
+    const blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="squishy-collection-backup.json";a.click();URL.revokeObjectURL(a.href);
+  };
+  $("importBtn").onclick=()=>$("importFile").click();
+  $("importFile").onchange=async e=>{
+    const f=e.target.files[0]; if(!f)return;
+    try{
+      const data=JSON.parse(await f.text());
+      if(!Array.isArray(data) || !data.every(x=>x && typeof x.name==="string")) throw Error();
+      if(confirm("Import this backup? It will replace the collection currently saved in this browser.")){
+        items=data; if(persist())render();
+      }
+    }catch{alert("That backup file could not be read.");}
+    e.target.value="";
+  };
+  load(); render();
+})();
+</script>
+</body>
+</html>
